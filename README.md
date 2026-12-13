@@ -5,6 +5,31 @@ packages in Python. For more details, see the
 [documentation on namespace packages](https://packaging.python.org/namespace_packages/)
 
 
+## Importing modules from a native namespace
+
+In a fresh virtual environment, run these commands from the repository root:
+
+```sh
+python -m pip install ./native/pkg_a ./native/pkg_b
+python -m pip show example-pkg-a example-pkg-b
+```
+
+The distribution names identify what you install. Both distributions contribute
+to the same Python namespace, `example_pkg`. For example,
+[`native/pkg_a/example_pkg/a/greeting.py`](native/pkg_a/example_pkg/a/greeting.py)
+is imported as `example_pkg.a.greeting`. Try both imports in Python:
+
+```python
+from example_pkg.a.greeting import greet as greet_a
+from example_pkg.b.greeting import greet as greet_b
+
+print(greet_a())  # Hello from a
+print(greet_b())  # Hello from b
+```
+
+Each `greeting.py` imports `name` from its own subpackage's `__init__.py`.
+The shared `example_pkg` directory has no `__init__.py` in either distribution.
+
 ## Testing
 This repo also contains testing tools to exercise installation scenarios for
 namespace packages.
